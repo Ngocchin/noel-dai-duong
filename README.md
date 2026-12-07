@@ -2,6 +2,8 @@
 
 Cây thông 3D làm từ hàng nghìn hạt sáng, điều khiển bằng cử chỉ và treo ảnh kỷ niệm của bạn. Giao diện và hiệu ứng mang tông xanh biển, xanh băng và ánh cực quang.
 
+**Mở bản trực tiếp:** <https://ngocchin.github.io/noel-dai-duong/>
+
 ## Tính năng
 
 - Nắm tay để gom hạt thành cây, mở lòng bàn tay để bung thành ngân hà, chụm ngón tay để đưa một bức ảnh lại gần.

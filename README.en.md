@@ -2,6 +2,8 @@
 
 A 3D particle Christmas tree controlled by hand gestures, with a blue ocean, icy light, and aurora palette. Upload your own photos and let them spiral around the tree.
 
+**Open the live site:** <https://ngocchin.github.io/noel-dai-duong/>
+
 ## Features
 
 - Make a fist to gather the particles into a tree, open your palm to scatter them, and pinch to bring a photo closer.
