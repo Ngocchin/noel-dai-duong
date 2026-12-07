@@ -1,23 +1,44 @@
-/* ============ 基础 ============ */
+:root {
+    color-scheme: dark;
+    --night: #030b1b;
+    --ice: #75dfff;
+    --ice-bright: #c8f5ff;
+    --ice-soft: rgba(117, 223, 255, 0.65);
+    --ice-edge: rgba(117, 223, 255, 0.36);
+    --glass: rgba(4, 20, 39, 0.78);
+}
+
+/* ============ Nền đại dương ============ */
 body {
     margin: 0;
     overflow: hidden;
-    background: radial-gradient(circle at center, #0f2027 0%, #203a43 50%, #2c5364 100%);
-    background-color: #050d1a;
-    font-family: 'Times New Roman', serif;
+    background: radial-gradient(ellipse at 50% 38%, #0b3e63 0%, #082743 43%, #030b1b 100%);
+    background-color: var(--night);
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
 }
 
 #canvas-container {
     position: absolute;
     inset: 0;
     z-index: 1;
+    overflow: hidden;
+}
+
+#canvas-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 45%, transparent 34%, rgba(1, 7, 20, 0.3) 100%),
+        linear-gradient(180deg, rgba(54, 185, 255, 0.09), transparent 36%);
 }
 
 /* ============ 加载遮罩 ============ */
 #loader {
     position: absolute;
     inset: 0;
-    background: #050d1a;
+    background: var(--night);
     z-index: 100;
     display: flex;
     flex-direction: column;
@@ -29,8 +50,8 @@ body {
 .spinner {
     width: 40px;
     height: 40px;
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-top: 1px solid #d4af37;
+    border: 1px solid rgba(117, 223, 255, 0.2);
+    border-top: 1px solid var(--ice);
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
@@ -40,7 +61,7 @@ body {
 }
 
 .loader-text {
-    color: #d4af37;
+    color: var(--ice);
     font-size: 14px;
     letter-spacing: 4px;
     margin-top: 20px;
@@ -68,19 +89,86 @@ body {
 }
 
 h1 {
-    color: #fceea7;
-    font-size: clamp(28px, 6vw, 56px);
+    color: var(--ice-bright);
+    font-size: clamp(28px, 4vw, 50px);
     margin: 0;
-    font-weight: 400;
-    letter-spacing: 6px;
-    text-shadow: 0 0 50px rgba(252, 238, 167, 0.6);
-    background: linear-gradient(to bottom, #fff, #eebb66);
+    font-weight: 300;
+    letter-spacing: clamp(2px, 0.3vw, 4px);
+    text-shadow: 0 0 50px rgba(117, 223, 255, 0.62);
+    background: linear-gradient(to bottom, #fff, #75dfff);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+    text-transform: uppercase;
+    line-height: 1.25;
     opacity: 0.9;
     text-align: center;
+}
+
+.subtitle {
+    margin: 10px 0 0;
+    color: rgba(198, 245, 255, 0.7);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.greeting-card {
+    position: absolute;
+    top: 32px;
+    left: 30px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: start;
+    gap: 11px;
+    width: min(350px, calc(100vw - 48px));
+    box-sizing: border-box;
+    padding: 15px 17px;
+    border: 1px solid rgba(117, 223, 255, 0.28);
+    border-left: 2px solid var(--ice);
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(5, 29, 51, 0.86), rgba(3, 14, 31, 0.72));
+    box-shadow: 0 12px 40px rgba(0, 10, 24, 0.28), inset 0 1px rgba(215, 249, 255, 0.08);
+    backdrop-filter: blur(14px);
+    text-align: left;
+    pointer-events: none;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    animation: greeting-arrive 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.greeting-symbol {
+    margin-top: 1px;
+    color: var(--ice-bright);
+    font-size: 21px;
+    line-height: 1;
+    text-shadow: 0 0 16px rgba(117, 223, 255, 0.9);
+    animation: star-shimmer 2.8s ease-in-out infinite;
+}
+
+.greeting-kicker {
+    color: var(--ice);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 8px;
+    letter-spacing: 1.3px;
+}
+
+.greeting-copy p {
+    margin: 6px 0 0;
+    color: rgba(235, 250, 255, 0.9);
+    font-size: 12px;
+    line-height: 1.7;
+    letter-spacing: 0;
+}
+
+.onboarding-open .greeting-card {
+    opacity: 0;
+    transform: translateY(-8px);
 }
 
 /* ============ 控制按钮 ============ */
@@ -92,8 +180,14 @@ h1 {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 10px;
+    gap: 9px;
     z-index: 20;
+    padding: 13px;
+    border: 1px solid rgba(117, 223, 255, 0.24);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(4, 22, 42, 0.88), rgba(4, 20, 39, 0.58));
+    box-shadow: 0 14px 38px rgba(0, 8, 22, 0.24), inset 0 1px rgba(222, 250, 255, 0.07);
+    backdrop-filter: blur(14px);
     transition: opacity 0.5s ease;
 }
 
@@ -103,10 +197,11 @@ h1 {
 }
 
 .upload-btn {
-    background: rgba(20, 20, 20, 0.6);
-    border: 1px solid rgba(212, 175, 55, 0.4);
-    color: #d4af37;
-    padding: 10px 20px;
+    background: var(--glass);
+    border: 1px solid var(--ice-edge);
+    color: var(--ice);
+    padding: 10px 15px;
+    border-radius: 8px;
     cursor: pointer;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -121,13 +216,13 @@ h1 {
 
 .upload-btn:hover,
 .upload-btn:focus-within {
-    background: #d4af37;
-    color: #000;
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    background: var(--ice);
+    color: #041326;
+    box-shadow: 0 0 24px rgba(117, 223, 255, 0.42);
 }
 
 .hint-text {
-    color: rgba(212, 175, 55, 0.5);
+    color: var(--ice-soft);
     font-size: 9px;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -151,9 +246,9 @@ input[type='file'] {
     left: 30px;
     width: 280px;
     height: 210px;
-    border: 1px solid rgba(212, 175, 55, 0.5);
+    border: 1px solid rgba(117, 223, 255, 0.48);
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
-    border-radius: 4px;
+    border-radius: 13px;
     overflow: hidden;
     pointer-events: none;
     z-index: 50;
@@ -174,7 +269,7 @@ input[type='file'] {
     bottom: 5px;
     left: 5px;
     right: 5px;
-    color: rgba(212, 175, 55, 0.8);
+    color: rgba(160, 236, 255, 0.9);
     font-size: 10px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     background: rgba(0, 0, 0, 0.5);
@@ -217,7 +312,7 @@ input[type='file'] {
     top: 5px;
     left: 5px;
     display: none;
-    color: rgba(212, 175, 55, 0.9);
+    color: rgba(160, 236, 255, 0.9);
     font-size: 10px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     background: rgba(0, 0, 0, 0.6);
@@ -231,6 +326,12 @@ input[type='file'] {
 
 /* ============ 小屏适配 ============ */
 @media (max-width: 720px) {
+    .greeting-card {
+        top: 140px;
+        left: 20px;
+        width: min(350px, calc(100vw - 40px));
+    }
+
     .controls-wrapper {
         top: auto;
         bottom: 20px;
@@ -252,6 +353,13 @@ input[type='file'] {
     }
 }
 
+@media (min-width: 721px) and (max-width: 1050px) {
+    .controls-wrapper {
+        top: 145px;
+        right: 20px;
+    }
+}
+
 /* ============ 首次引导 ============ */
 #onboarding {
     position: absolute;
@@ -262,7 +370,7 @@ input[type='file'] {
     justify-content: center;
     padding: 24px;
     box-sizing: border-box;
-    background: rgba(5, 13, 26, 0.72);
+    background: rgba(3, 11, 27, 0.78);
     backdrop-filter: blur(6px);
     animation: fade-in 0.5s ease both;
 }
@@ -276,20 +384,42 @@ input[type='file'] {
     width: 100%;
     padding: 32px;
     box-sizing: border-box;
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    border-radius: 6px;
-    background: rgba(10, 16, 28, 0.9);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(117, 223, 255, 0.35);
+    border-radius: 18px;
+    background: linear-gradient(150deg, rgba(6, 29, 51, 0.98), rgba(3, 14, 29, 0.98));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.62), 0 0 55px rgba(38, 174, 255, 0.09);
     text-align: center;
 }
 
 .onboarding-card h2 {
     margin: 0 0 24px;
-    color: #fceea7;
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-size: 20px;
-    font-weight: 400;
-    letter-spacing: 3px;
+    color: var(--ice-bright);
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.onboarding-greeting {
+    margin: -6px 0 22px;
+    padding: 13px 16px;
+    border-top: 1px solid rgba(117, 223, 255, 0.2);
+    border-bottom: 1px solid rgba(117, 223, 255, 0.2);
+    background: linear-gradient(90deg, transparent, rgba(75, 195, 255, 0.08), transparent);
+}
+
+.onboarding-greeting span {
+    color: var(--ice);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.onboarding-greeting p {
+    margin: 7px 0 0;
+    color: rgba(235, 250, 255, 0.88);
+    font-size: 12px;
+    line-height: 1.7;
 }
 
 .gesture-list {
@@ -318,7 +448,7 @@ input[type='file'] {
 }
 
 .gesture-list strong {
-    color: #d4af37;
+    color: var(--ice);
     font-size: 13px;
     letter-spacing: 1px;
     font-weight: 500;
@@ -340,9 +470,9 @@ input[type='file'] {
 .onboarding-note kbd {
     display: inline-block;
     padding: 1px 5px;
-    border: 1px solid rgba(212, 175, 55, 0.4);
+    border: 1px solid rgba(117, 223, 255, 0.4);
     border-radius: 3px;
-    color: #d4af37;
+    color: var(--ice);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10px;
 }
@@ -350,6 +480,21 @@ input[type='file'] {
 .onboarding-start {
     margin: 0 auto;
     min-width: 160px;
+    border-radius: 999px;
+    background: linear-gradient(105deg, #9eeeff, #55c9ff);
+    color: #03172a;
+    font-weight: 700;
+    box-shadow: 0 0 24px rgba(85, 201, 255, 0.22);
+}
+
+@keyframes greeting-arrive {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes star-shimmer {
+    0%, 100% { opacity: 0.72; transform: scale(0.94); }
+    50% { opacity: 1; transform: scale(1.08); }
 }
 
 @keyframes fade-in {
@@ -358,5 +503,7 @@ input[type='file'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #onboarding { animation: none; }
+    #onboarding,
+    .greeting-card,
+    .greeting-symbol { animation: none; }
 }

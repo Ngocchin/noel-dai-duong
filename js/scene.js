@@ -18,7 +18,7 @@ export let camera;
 export let renderer;
 export let composer;
 export let controls;
-/** 整棵树（装饰物 + 金尘 + 照片）都挂在这个 group 上，方便整体旋转。 */
+/** 整棵树（装饰物 + 光尘 + 照片）都挂在这个 group 上，方便整体旋转。 */
 export let mainGroup;
 
 export const clock = new THREE.Clock();
@@ -60,22 +60,22 @@ function setupEnvironment() {
 function setupLights() {
     scene.add(new THREE.AmbientLight(0xffffff, 0.6));
 
-    const innerLight = new THREE.PointLight(0xffaa00, 2, 20);
+    const innerLight = new THREE.PointLight(0x32c8ff, 2.4, 22);
     innerLight.position.set(0, 5, 0);
     mainGroup.add(innerLight);
 
-    const spotGold = new THREE.SpotLight(0xffcc66, 1200);
-    spotGold.position.set(30, 40, 40);
-    spotGold.angle = 0.5;
-    spotGold.penumbra = 0.5;
-    scene.add(spotGold);
+    const spotCyan = new THREE.SpotLight(0x6bdcff, 1000);
+    spotCyan.position.set(30, 40, 40);
+    spotCyan.angle = 0.5;
+    spotCyan.penumbra = 0.5;
+    scene.add(spotCyan);
 
     // 蓝色背光，营造月光感
-    const spotBlue = new THREE.SpotLight(0x6688ff, 800);
+    const spotBlue = new THREE.SpotLight(0x367dff, 900);
     spotBlue.position.set(-30, 20, -30);
     scene.add(spotBlue);
 
-    const fill = new THREE.DirectionalLight(0xffeebb, 0.8);
+    const fill = new THREE.DirectionalLight(0xb7f3ff, 0.7);
     fill.position.set(0, 0, 50);
     scene.add(fill);
 }
@@ -101,7 +101,7 @@ function setupControls() {
 }
 
 function setupPostProcessing() {
-    // Bloom 在所有档位都保留：这套「香槟金辉光」是项目的整个视觉基调，
+    // Bloom 在所有档位都保留：这套冰蓝辉光是项目的整个视觉基调，
     // 关掉之后画面会立刻发灰发平。它的开销主要跟分辨率走，
     // 所以低配档是靠降 pixelRatio 和粒子数来省，而不是砍掉辉光。
     const bloomPass = new UnrealBloomPass(

@@ -1,7 +1,7 @@
 /**
- * 树身：装饰物（方块 / 球 / 拐杖糖）、顶端的星星、悬浮金尘。
+ * 树身：装饰物（方块 / 球 / 拐杖糖）、顶端的星星、悬浮冰蓝光尘。
  *
- * 装饰物和金尘全部走 InstancedMesh：同一种「几何体 + 材质」的组合只提交一次
+ * 装饰物和光尘全部走 InstancedMesh：同一种「几何体 + 材质」的组合只提交一次
  * draw call。合起来 3500 个粒子从 3500 次 draw call 降到 6 次，
  * 这是中低端设备能跑满帧的关键。
  */
@@ -12,6 +12,7 @@ import { Particle, particleSystem, registerInstancedMesh } from './particle.js';
 import { createCaneTexture } from './utils.js';
 
 let star = null;
+let oceanRings = [];
 
 export function createTree() {
     const caneCurve = new THREE.CatmullRomCurve3([
@@ -28,31 +29,31 @@ export function createTree() {
     };
 
     const mat = {
-        gold: new THREE.MeshStandardMaterial({
-            color: CONFIG.colors.champagneGold,
-            metalness: 1.0, roughness: 0.1,
+        ice: new THREE.MeshStandardMaterial({
+            color: CONFIG.colors.iceBlue,
+            metalness: 0.82, roughness: 0.2,
             envMapIntensity: 2.0,
-            emissive: 0x443300, emissiveIntensity: 0.3,
+            emissive: 0x06344c, emissiveIntensity: 0.45,
         }),
-        green: new THREE.MeshStandardMaterial({
-            color: CONFIG.colors.deepGreen,
+        ocean: new THREE.MeshStandardMaterial({
+            color: CONFIG.colors.deepOcean,
             metalness: 0.2, roughness: 0.8,
-            emissive: 0x002200, emissiveIntensity: 0.2,
+            emissive: 0x021d40, emissiveIntensity: 0.35,
         }),
-        red: new THREE.MeshPhysicalMaterial({
-            color: CONFIG.colors.accentRed,
+        aurora: new THREE.MeshPhysicalMaterial({
+            color: CONFIG.colors.auroraBlue,
             metalness: 0.3, roughness: 0.2, clearcoat: 1.0,
-            emissive: 0x330000,
+            emissive: 0x102b66,
         }),
         cane: new THREE.MeshStandardMaterial({ map: createCaneTexture(), roughness: 0.4 }),
     };
 
     // 每种装饰物的出现权重，加起来是 1
     const kinds = [
-        { type: 'BOX',          geo: geo.box,    mat: mat.green, weight: 0.40 },
-        { type: 'GOLD_BOX',     geo: geo.box,    mat: mat.gold,  weight: 0.30 },
-        { type: 'GOLD_SPHERE',  geo: geo.sphere, mat: mat.gold,  weight: 0.22 },
-        { type: 'RED',          geo: geo.sphere, mat: mat.red,   weight: 0.05 },
+        { type: 'BOX',          geo: geo.box,    mat: mat.ocean, weight: 0.40 },
+        { type: 'ICE_BOX',      geo: geo.box,    mat: mat.ice,   weight: 0.30 },
+        { type: 'ICE_SPHERE',   geo: geo.sphere, mat: mat.ice,   weight: 0.22 },
+        { type: 'AURORA',       geo: geo.sphere, mat: mat.aurora, weight: 0.05 },
         { type: 'CANE',         geo: geo.cane,   mat: mat.cane,  weight: 0.03 },
     ];
 
@@ -75,6 +76,7 @@ export function createTree() {
 
     star = createStar();
     mainGroup.add(star);
+    oceanRings = createOceanRings();
 }
 
 /** 按权重把 total 个名额分配给各种装饰物。 */
@@ -114,6 +116,36 @@ export function updateStar() {
 
     // 轻微的明暗呼吸，让树顶不至于死板
     star.material.emissiveIntensity = 1.0 + 0.35 * Math.sin(clock.elapsedTime * 1.6);
+
+    oceanRings.forEach(({ mesh, baseOpacity, phase }) => {
+        const pulse = (Math.sin(clock.elapsedTime * 1.1 + phase) + 1) / 2;
+        mesh.material.opacity = baseOpacity * (0.68 + pulse * 0.32);
+        mesh.scale.setScalar(1 + pulse * 0.018);
+    });
+}
+
+function createOceanRings() {
+    const y = -CONFIG.particles.treeHeight / 2 - 0.65;
+    const specs = [
+        { radius: CONFIG.particles.treeRadius + 0.7, tube: 0.055, opacity: 0.56, phase: 0 },
+        { radius: CONFIG.particles.treeRadius + 2.2, tube: 0.035, opacity: 0.26, phase: 1.7 },
+    ];
+
+    return specs.map(({ radius, tube, opacity, phase }) => {
+        const geometry = new THREE.TorusGeometry(radius, tube, 8, 180);
+        const material = new THREE.MeshBasicMaterial({
+            color: 0x55dfff,
+            transparent: true,
+            opacity,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.rotation.x = Math.PI / 2;
+        mesh.position.y = y;
+        mainGroup.add(mesh);
+        return { mesh, baseOpacity: opacity, phase };
+    });
 }
 
 function createStar() {
@@ -142,8 +174,8 @@ function createStar() {
     geometry.center();
 
     const material = new THREE.MeshStandardMaterial({
-        color: 0xffdd88,
-        emissive: 0xffaa00, emissiveIntensity: 1.0,
+        color: 0xc8f5ff,
+        emissive: 0x43cfff, emissiveIntensity: 1.1,
         metalness: 1.0, roughness: 0,
     });
 
@@ -152,13 +184,13 @@ function createStar() {
     return star;
 }
 
-/** 悬浮的金色尘埃，只在「散开」状态下可见。 */
+/** 悬浮的冰蓝光尘，只在「散开」状态下可见。 */
 export function createDust() {
     const count = CONFIG.particles.dustCount;
     if (!count) return;
 
     const geometry = new THREE.TetrahedronGeometry(0.08, 0);
-    const material = new THREE.MeshBasicMaterial({ color: 0xffeebb, transparent: true, opacity: 0.8 });
+    const material = new THREE.MeshBasicMaterial({ color: 0x9cecff, transparent: true, opacity: 0.82 });
     const instanced = makeInstancedMesh(geometry, material, count);
 
     for (let i = 0; i < count; i++) {

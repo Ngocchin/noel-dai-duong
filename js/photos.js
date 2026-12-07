@@ -1,5 +1,5 @@
 /**
- * 照片：加载、做成金框拍立得、沿树身螺旋排布。
+ * 照片：加载、做成冰蓝金属框拍立得、沿树身螺旋排布。
  */
 import * as THREE from 'three';
 import { CONFIG } from './config.js';
@@ -20,7 +20,7 @@ const textureLoader = new THREE.TextureLoader();
 // 框体几何/材质共享，每张照片只新建一个平面
 const FRAME_GEO = new THREE.BoxGeometry(1.4, 1.4, 0.05);
 const FRAME_MAT = new THREE.MeshStandardMaterial({
-    color: CONFIG.colors.champagneGold,
+    color: CONFIG.colors.iceBlue,
     metalness: 1.0,
     roughness: 0.1,
 });

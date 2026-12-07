@@ -5,16 +5,16 @@
 
 export const CONFIG = {
     colors: {
-        bg: 0x050d1a,            // 深邃午夜蓝
-        fog: 0x050d1a,
-        champagneGold: 0xffd966,
-        deepGreen: 0x03180a,
-        accentRed: 0x990000,
+        bg: 0x06172d,            // 深海夜色
+        fog: 0x0a2e4a,
+        iceBlue: 0x75dfff,
+        deepOcean: 0x06294f,
+        auroraBlue: 0x4f8eff,
     },
 
     /**
      * 粒子数量按设备能力分档。
-     * 全部装饰物 + 金尘都走 InstancedMesh，所以数量再大也只有个位数 draw call，
+     * 全部装饰物 + 光尘都走 InstancedMesh，所以数量再大也只有个位数 draw call，
      * 真正的瓶颈是每帧要在 JS 里合成多少个矩阵 —— 手机上降档就是降这个。
      */
     quality: {
@@ -80,7 +80,7 @@ export const STATE = {
 /**
  * 按设备能力挑一档画质，并把结果写回 CONFIG.particles。
  *
- * 判断依据有意保守：手机上跑满 1500 个装饰物 + 2000 粒金尘 + Bloom 会直接掉到
+ * 判断依据有意保守：手机上跑满 1500 个装饰物 + 2000 粒光尘 + Bloom 会直接掉到
  * 十几帧，宁可少一点也要保证顺滑 —— 卡顿比粒子少更劝退。
  * 想强制某一档可以加 URL 参数：?quality=high|medium|low
  */

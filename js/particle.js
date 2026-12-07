@@ -32,7 +32,7 @@ export function registerInstancedMesh(mesh) {
 export class Particle {
     /**
      * @param {THREE.Object3D} mesh
-     *   照片是真正在场景图里的 Group；装饰物和金尘则是**游离的 Object3D**
+     *   照片是真正在场景图里的 Group；装饰物和光尘则是**游离的 Object3D**
      *   —— 它不进场景图，只当一个持久的变换容器（位置 / 旋转 / 缩放），
      *   每帧把合成好的矩阵写进对应 InstancedMesh 的第 index 个实例。
      *   这样 3500 个粒子从 3500 次 draw call 压缩到 6 次。
@@ -134,7 +134,7 @@ export class Particle {
 
     targetScale(mode, isFocused) {
         if (this.isDust) {
-            // 金尘只在散开时出现，聚成树时缩到 0 藏起来
+        // 光尘只在散开时出现，聚成树时缩到 0 藏起来
             if (mode === 'TREE') return 0;
             return this.baseScale * (0.8 + 0.4 * Math.sin(clock.elapsedTime * 4 + this.mesh.id));
         }

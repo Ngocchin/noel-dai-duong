@@ -38,8 +38,8 @@ export function createSnow() {
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
     const material = new THREE.PointsMaterial({
-        color: 0xffffff,
-        size: 0.4,
+        color: 0xb9f4ff,
+        size: 0.38,
         map: createSnowflakeTexture(),
         transparent: true,
         opacity: 0.8,

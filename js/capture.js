@@ -6,8 +6,8 @@
  */
 import { composer, renderer } from './scene.js';
 
-const TITLE = 'Merry Christmas';
-const WATERMARK = 'github.com/Timo8848/gesture-Christmas_tree-3d_with_photo';
+const TITLE = 'Noel Đại Dương';
+const WATERMARK = 'Ký ức mùa đông';
 
 /**
  * @returns {Promise<boolean>} 是否成功触发保存
@@ -31,7 +31,7 @@ export async function saveImage() {
 
     const url = URL.createObjectURL(blob);
     const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
-    const filename = `christmas-tree-${stamp}.png`;
+    const filename = `ocean-christmas-tree-${stamp}.png`;
 
     // 不能用 `'download' in link` 做特性检测 —— 这个属性在所有浏览器上都存在，
     // 包括那些会直接忽略它的 iOS Safari，所以分支永远走不到 else。
@@ -63,23 +63,23 @@ function drawTitle(ctx, width, height) {
     const scale = width / 1600;
 
     ctx.textAlign = 'center';
-    ctx.shadowColor = 'rgba(252, 238, 167, 0.5)';
+    ctx.shadowColor = 'rgba(123, 223, 255, 0.55)';
     ctx.shadowBlur = 40 * scale;
 
     const size = Math.round(52 * scale);
-    ctx.font = `400 ${size}px Cinzel, "Times New Roman", serif`;
+    ctx.font = `300 ${size}px "Be Vietnam Pro", "Segoe UI", Arial, sans-serif`;
     ctx.letterSpacing = `${Math.round(6 * scale)}px`;
 
     const gradient = ctx.createLinearGradient(0, 60 * scale, 0, 60 * scale + size);
     gradient.addColorStop(0, '#ffffff');
-    gradient.addColorStop(1, '#eebb66');
+    gradient.addColorStop(1, '#75dfff');
     ctx.fillStyle = gradient;
     ctx.fillText(TITLE, width / 2, (60 + 52) * scale);
 
     ctx.shadowBlur = 0;
     ctx.letterSpacing = '0px';
     ctx.font = `400 ${Math.round(14 * scale)}px ui-monospace, Menlo, monospace`;
-    ctx.fillStyle = 'rgba(212, 175, 55, 0.35)';
+    ctx.fillStyle = 'rgba(123, 223, 255, 0.42)';
     ctx.textAlign = 'right';
     ctx.fillText(WATERMARK, width - 28 * scale, height - 24 * scale);
 }

@@ -15,9 +15,9 @@ const MODEL_PATH =
     'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 
 const MODE_LABEL = {
-    TREE: '握拳 · 聚成树',
-    SCATTER: '张开 · 星云',
-    FOCUS: '捏合 · 看照片',
+    TREE: 'Nắm tay · Gom thành cây',
+    SCATTER: 'Mở tay · Bung thành ngân hà',
+    FOCUS: 'Chụm ngón tay · Xem ảnh',
 };
 
 // 连续出错多少帧才提示用户（偶发单帧失败不值得打扰）
@@ -41,12 +41,12 @@ export async function initGestures() {
         });
     } catch (err) {
         console.warn('[tree] 手势模型加载失败，仅鼠标模式可用', err);
-        disableWebcamUI('手势模型加载失败 · 鼠标仍可操作');
+        disableWebcamUI('Không tải được nhận diện cử chỉ · vẫn dùng chuột được');
         return false;
     }
 
     if (!navigator.mediaDevices?.getUserMedia) {
-        disableWebcamUI('此浏览器不支持摄像头 · 鼠标仍可操作');
+        disableWebcamUI('Trình duyệt không hỗ trợ camera · vẫn dùng chuột được');
         return false;
     }
 
@@ -56,11 +56,11 @@ export async function initGestures() {
         });
         video.srcObject = stream;
         video.addEventListener('loadeddata', predictWebcam, { once: true });
-        setStatus('摄像头已开启，伸手试试');
+        setStatus('Camera đã bật · hãy thử đưa tay lên');
         return true;
     } catch (err) {
         console.warn('[tree] 摄像头不可用', err);
-        disableWebcamUI('摄像头不可用 · 鼠标仍可操作');
+        disableWebcamUI('Camera chưa khả dụng · vẫn dùng chuột được');
         return false;
     }
 }
@@ -85,7 +85,7 @@ function predictWebcam() {
         // 偶发一帧失败无所谓，下一帧再来；连续失败才值得提醒
         if (++consecutiveErrors === ERROR_LIMIT) {
             console.warn(`[tree] 手势识别连续 ${ERROR_LIMIT} 帧出错，已降级为鼠标操作`, err);
-            setStatus('手势识别异常 · 鼠标仍可操作');
+            setStatus('Nhận diện cử chỉ gặp lỗi · vẫn dùng chuột được');
         }
         return;
     }
@@ -100,7 +100,7 @@ function predictWebcam() {
 function processGestures(result) {
     if (!result.landmarks?.length) {
         STATE.hand.detected = false;
-        setStatus('未检测到手');
+        setStatus('Chưa thấy bàn tay');
         setDebug('—');
         return;
     }

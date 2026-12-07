@@ -6,7 +6,21 @@ import { handleImageUpload } from './photos.js';
 import { saveImage } from './capture.js';
 import { isDemoMode } from './demo.js';
 
-const SEEN_KEY = 'grand-luxury-tree:onboarded';
+const SEEN_KEY = 'ocean-christmas-tree:onboarded';
+const GREETINGS = [
+    'Chúc bạn một mùa Giáng Sinh an lành. Mong những người bạn thương luôn ở gần, nỗi lo dần khép lại và lòng bạn còn đủ dịu dàng để tin vào điều tốt đẹp.',
+    'Sau một năm nhiều cố gắng, mong bạn có những ngày thật chậm: được nghỉ ngơi, được lắng nghe và được ở bên những người khiến mình thấy bình yên.',
+    'Mong ánh đèn đêm nay nhắc bạn rằng sau ngày dài vẫn có vòng tay ấm, một mái nhà chờ đón và những khởi đầu mới đang ở phía trước.',
+    'Chúc bạn can đảm bắt đầu điều mình hằng mong, bình yên buông điều đã cũ và đủ may mắn để gặp đúng người vào đúng thời điểm.',
+    'Dẫu năm qua có lúc chông chênh, mong bạn nhớ mình đã đi xa đến nhường nào. Chúc bạn được yêu thương, nghỉ ngơi và mỉm cười nhiều hơn.',
+    'Chúc gia đình bạn một mùa lễ bình an. Mong những chuyến đi đều trở về, khoảng cách được rút ngắn và tiếng cười lại đầy trong căn nhà.',
+    'Mong những điều tử tế bạn âm thầm trao đi sẽ quay về đúng lúc, như con sóng xanh luôn tìm được đường trở lại bờ.',
+    'Chúc bạn luôn có ánh sáng để bước tiếp, có người để sẻ chia và một nơi trở về khiến trái tim thấy mình được yêu thương.',
+    'Mùa đông này, mong bạn thôi phải vội vàng. Hãy dành chút thời gian cho bản thân và nhận ra hạnh phúc đôi khi chỉ là được bình yên.',
+    'Chúc những ước mơ còn dang dở tìm được ngày nở hoa. Cứ đi từng bước thôi; biển rộng cũng bắt đầu từ một giọt nước.',
+    'Mong năm mới đem đến cho bạn những cuộc gặp chân thành, những cơ hội xứng đáng và đủ bình yên để tận hưởng điều mình đã có.',
+    'Chúc những người xa nhau sớm có dịp sum vầy; chúc những trái tim mỏi mệt tìm lại niềm vui và cảm giác mình không phải một mình.',
+];
 
 let statusEl = null;
 let debugEl = null;
@@ -16,6 +30,7 @@ export function initUI() {
     statusEl = document.getElementById('status-info');
     debugEl = document.getElementById('debug-info');
     onboardingEl = document.getElementById('onboarding');
+    showRandomGreeting();
 
     document.getElementById('file-input').addEventListener('change', handleImageUpload);
     document.getElementById('folder-input').addEventListener('change', handleImageUpload);
@@ -42,6 +57,7 @@ function hasSeenOnboarding() {
 function toggleOnboarding(show) {
     if (!onboardingEl) return;
     onboardingEl.hidden = !show;
+    document.body.classList.toggle('onboarding-open', show);
 
     if (show) return;
     try {
@@ -51,20 +67,26 @@ function toggleOnboarding(show) {
     }
 }
 
+function showRandomGreeting() {
+    const greeting = GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
+    document.getElementById('greeting-text').textContent = greeting;
+    document.getElementById('onboarding-greeting-text').textContent = greeting;
+}
+
 /* ---------- 保存图片 ---------- */
 
 async function onSave(e) {
     const btn = e.currentTarget;
     const label = btn.textContent;
     btn.disabled = true;
-    btn.textContent = 'Saving…';
+    btn.textContent = 'Đang lưu…';
 
     try {
         const ok = await saveImage();
-        btn.textContent = ok ? 'Saved' : 'Failed';
+        btn.textContent = ok ? 'Đã lưu' : 'Lỗi';
     } catch (err) {
         console.error('[tree] 保存图片失败', err);
-        btn.textContent = 'Failed';
+        btn.textContent = 'Lỗi';
     }
 
     setTimeout(() => {

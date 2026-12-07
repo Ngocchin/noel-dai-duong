@@ -10,7 +10,7 @@ export function damp(k, dt) {
     return 1 - Math.exp(-k * dt);
 }
 
-/** 生成拐杖糖的红白斜条纹贴图。 */
+/** 生成冰蓝与白色斜条纹贴图。 */
 export function createCaneTexture() {
     const canvas = document.createElement('canvas');
     canvas.width = 128;
@@ -19,7 +19,7 @@ export function createCaneTexture() {
 
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, 128, 128);
-    ctx.fillStyle = '#880000';
+    ctx.fillStyle = '#3189c8';
     ctx.beginPath();
     for (let i = -128; i < 256; i += 32) {
         ctx.moveTo(i, 0);
@@ -66,15 +66,15 @@ export function createPlaceholderTexture(index) {
     canvas.height = size;
     const ctx = canvas.getContext('2d');
 
-    const hue = (index * 47) % 360;
+    const hue = 195 + (index * 13) % 37;
     const gradient = ctx.createLinearGradient(0, 0, size, size);
     gradient.addColorStop(0, `hsl(${hue}, 45%, 24%)`);
-    gradient.addColorStop(1, `hsl(${(hue + 40) % 360}, 50%, 12%)`);
+    gradient.addColorStop(1, `hsl(${hue + 18}, 58%, 12%)`);
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, size, size);
 
     // 一颗简单的六角雪花
-    ctx.strokeStyle = 'rgba(255, 228, 160, 0.75)';
+    ctx.strokeStyle = 'rgba(168, 239, 255, 0.82)';
     ctx.lineWidth = 6;
     ctx.lineCap = 'round';
     ctx.translate(size / 2, size / 2);
@@ -91,10 +91,10 @@ export function createPlaceholderTexture(index) {
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
 
-    ctx.fillStyle = 'rgba(255, 228, 160, 0.85)';
+    ctx.fillStyle = 'rgba(198, 245, 255, 0.9)';
     ctx.font = '500 20px ui-monospace, Menlo, monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('YOUR PHOTO HERE', size / 2, size - 28);
+    ctx.fillText('ẢNH CỦA BẠN', size / 2, size - 28);
 
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;

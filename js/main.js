@@ -15,8 +15,8 @@ import { particleSystem } from './particle.js';
 function boot() {
     const tier = applyQuality();
     console.info(
-        `[tree] 画质档位：${tier}（装饰物 ${CONFIG.particles.count} / 金尘 ${CONFIG.particles.dustCount} / 雪花 ${CONFIG.particles.snowCount}）` +
-        ' · 可用 ?quality=high|medium|low 强制指定'
+        `[tree] Chất lượng: ${tier} (đồ trang trí ${CONFIG.particles.count} / ánh bụi ${CONFIG.particles.dustCount} / bông tuyết ${CONFIG.particles.snowCount})` +
+        ' · Có thể chọn ?quality=high|medium|low để ép mức đồ họa.'
     );
 
     // 要在 initUI 之前确定，否则首次引导会盖在演示画面上
@@ -38,10 +38,10 @@ function boot() {
 
     if (isDemoMode()) return;
 
-    setStatus('正在加载手势模型…');
+    setStatus('Đang tải nhận diện cử chỉ…');
     initGestures().then((ok) => {
         if (ok) return;
-        console.info('[tree] 手势不可用，可用鼠标拖拽旋转、滚轮缩放，T / S 切换形态');
+        console.info('[tree] Cử chỉ chưa khả dụng; kéo chuột để xoay, lăn để thu phóng, nhấn T / S để đổi hình dạng.');
     });
 }
 
